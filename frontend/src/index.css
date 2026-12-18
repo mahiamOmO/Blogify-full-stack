@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colour tokens. Light is a cool blue-grey paper with navy ink; dark is deep navy.
+   The highlighter yellow is the one loud colour and stays the same in both themes. */
+:root {
+  --paper: #eef1f6;
+  --surface: #f8fafd;
+  --ink: #14213d;
+  --muted: #56627d;
+  --line: #cbd3e3;
+  --hi: #ffe14d;
+  --on-hi: #14213d;
+  --accent: #3443e6;
+  --danger: #b83227;
+}
+
+.dark {
+  --paper: #0d1424;
+  --surface: #141d33;
+  --ink: #e9edf6;
+  --muted: #9aa5bf;
+  --line: #27324d;
+  --accent: #8f9cff;
+  --danger: #ff8f80;
+}
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Newsreader", Georgia, "Times New Roman", serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hi: var(--hi);
+  --color-on-hi: var(--on-hi);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 5rem;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--hi);
+  color: var(--on-hi);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Highlighter underline. Used for the active nav item and for titles on hover,
+   so it answers what the reader just did instead of animating on its own. */
+.mark {
+  background-image: linear-gradient(var(--hi), var(--hi));
+  background-repeat: no-repeat;
+  background-size: 100% 0.3em;
+  background-position: 0 100%;
+}
+
+.sweep {
+  background-image: linear-gradient(var(--hi), var(--hi));
+  background-repeat: no-repeat;
+  background-size: 0% 0.3em;
+  background-position: 0 100%;
+  transition: background-size 0.35s ease;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.group:hover .sweep,
+.sweep:hover,
+.sweep:focus-visible {
+  background-size: 100% 0.3em;
+}
+
+/* Reading column */
+.article {
+  font-family: var(--font-body);
+  font-size: 1.28rem;
+  line-height: 1.75;
+  max-width: 38rem;
+}
+.article p {
+  margin: 0 0 1.35em;
+  white-space: pre-line;
+}
+.article h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 2.1em 0 0.7em;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-ink text-paper hover:bg-accent;
+  }
+  .btn-hi {
+    @apply bg-hi text-on-hi hover:brightness-95;
+  }
+  .btn-ghost {
+    @apply border border-line text-ink hover:border-ink;
+  }
+  .btn-danger {
+    @apply border border-danger text-danger hover:bg-danger hover:text-paper;
+  }
+  .field {
+    @apply w-full rounded-sm border border-line bg-surface px-3.5 py-2.5 text-base text-ink transition-colors placeholder:text-muted/70 focus:border-accent;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
